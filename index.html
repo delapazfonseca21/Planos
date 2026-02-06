@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mapa Interactivo - Etapa 17 (Corregido)</title>
+    <style>
+        body { font-family: sans-serif; display: flex; justify-content: center; background: #f0f0f0; padding: 20px; }
+        
+        .map-wrapper {
+            position: relative;
+            width: 100%;
+            max-width: 1000px;
+            background: white;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        svg {
+            width: 100%;
+            height: auto;
+            background-color: #eef4f8; 
+            display: block;
+        }
+
+        .lote {
+            stroke: #364f6b; 
+            stroke-width: 1px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .lote:hover {
+            filter: brightness(0.9);
+            stroke-width: 2px;
+        }
+
+
+        .lote[data-estado="disponible"] { fill: #a8dadc; }
+        .lote[data-estado="vendido"] { fill: #e63946; }
+        .lote[data-estado="reservado"] { fill: #fb8500; }
+
+        text {
+            font-size: 10px;
+            fill: #1d3557;
+            pointer-events: none; 
+            text-anchor: middle;
+            dominant-baseline: middle;
+            font-weight: bold;
+        }
+
+        .context-modal {
+            position: absolute;
+            background: white;
+            border: 1px solid #ccc;
+            box-shadow: 2px 2px 10px rgba(0,0,0,0.2);
+            padding: 10px;
+            border-radius: 5px;
+            z-index: 100;
+            display: none; 
+            min-width: 150px;
+        }
+
+        .context-modal h3 { margin: 0 0 10px 0; font-size: 14px; color: #333; border-bottom: 1px solid #eee; padding-bottom: 5px;}
+        
+        .modal-btn {
+            display: block;
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 5px;
+            border: none;
+            cursor: pointer;
+            text-align: left;
+            font-size: 12px;
+            border-radius: 4px;
+        }
+        
+        .btn-vender { background: #ffebee; color: #c62828; }
+        .btn-reservar { background: #fff3e0; color: #ef6c00; }
+        .btn-disponible { background: #e0f2f1; color: #00695c; }
+        .btn-cancelar { background: #f5f5f5; text-align: center; margin-top: 5px;}
+
+    </style>
+</head>
+<body>
+
+    <div class="map-wrapper">
+        <svg viewBox="0 0 580 600" id="mapa-etapa-17">
+            
+            <g transform="translate(50, 50)">
+                <rect id="lote-1" class="lote" data-estado="disponible" x="0" y="0" width="40" height="30" /><text x="20" y="15">1</text>
+                <rect id="lote-2" class="lote" data-estado="disponible" x="0" y="30" width="40" height="30" /><text x="20" y="45">2</text>
+                <rect id="lote-3" class="lote" data-estado="disponible" x="0" y="60" width="40" height="30" /><text x="20" y="75">3</text>
+                <rect id="lote-4" class="lote" data-estado="disponible" x="0" y="90" width="40" height="30" /><text x="20" y="105">4</text>
+                <rect id="lote-5" class="lote" data-estado="disponible" x="40" y="90" width="40" height="30" /><text x="60" y="105">5</text>
+                <rect id="lote-6" class="lote" data-estado="disponible" x="40" y="60" width="40" height="30" /><text x="60" y="75">6</text>
+                <rect id="lote-7" class="lote" data-estado="disponible" x="40" y="30" width="40" height="30" /><text x="60" y="45">7</text>
+                <rect id="lote-8" class="lote" data-estado="disponible" x="40" y="0" width="40" height="30" /><text x="60" y="15">8</text>
+            </g>
+
+            <g transform="translate(150, 50)">
+                 <rect id="lote-9" class="lote" data-estado="disponible" x="0" y="0" width="40" height="30" /><text x="20" y="15">9</text>
+                 <rect id="lote-10" class="lote" data-estado="disponible" x="0" y="30" width="40" height="30" /><text x="20" y="45">10</text>
+                 <rect id="lote-11" class="lote" data-estado="disponible" x="0" y="60" width="40" height="30" /><text x="20" y="75">11</text>
+                 <rect id="lote-12" class="lote" data-estado="disponible" x="0" y="90" width="40" height="30" /><text x="20" y="105">12</text>
+                 <rect id="lote-13" class="lote" data-estado="disponible" x="40" y="90" width="40" height="30" /><text x="60" y="105">13</text>
+                 <rect id="lote-14" class="lote" data-estado="disponible" x="40" y="60" width="40" height="30" /><text x="60" y="75">14</text>
+                 <rect id="lote-15" class="lote" data-estado="disponible" x="40" y="30" width="40" height="30" /><text x="60" y="45">15</text>
+                 <rect id="lote-16" class="lote" data-estado="disponible" x="40" y="0" width="40" height="30" /><text x="60" y="15">16</text>
+            </g>
+
+            <g transform="translate(250, 50) scale(1.33)">
+                <rect id="lote-17" class="lote" data-estado="disponible" x="0" y="0" width="40" height="45" />
+                <text x="20" y="22">17</text>
+                
+                <rect id="lote-18" class="lote" data-estado="disponible" x="0" y="40" width="40" height="25" />
+                <text x="20" y="54">18</text>
+                
+                <rect id="lote-19" class="lote" data-estado="disponible" x="0" y="65" width="40" height="25" />
+                <text x="20" y="78">19</text>
+
+                <rect id="lote-20" class="lote" data-estado="disponible" x="40" y="0" width="40" height="90" />
+                <text x="60" y="45">20</text>
+                
+                <rect id="lote-21" class="lote" data-estado="disponible" x="80" y="0" width="40" height="90" />
+                <text x="100" y="45">21</text>
+            </g>
+
+            <g transform="translate(50, 192)">
+                <rect id="lote-55" class="lote" data-estado="disponible" x="0" y="0" width="30" height="50" /><text x="15" y="25">55</text>
+                <rect id="lote-54" class="lote" data-estado="disponible" x="30" y="0" width="30" height="50" /><text x="45" y="25">54</text>
+                <rect id="lote-53" class="lote" data-estado="disponible" x="60" y="0" width="30" height="50" /><text x="75" y="25">53</text>
+                <rect id="lote-52" class="lote" data-estado="disponible" x="90" y="0" width="30" height="50" /><text x="105" y="25">52</text>
+                <rect id="lote-51" class="lote" data-estado="disponible" x="120" y="0" width="30" height="50" /><text x="135" y="25">51</text>
+                <rect id="lote-50" class="lote" data-estado="disponible" x="150" y="0" width="30" height="50" /><text x="165" y="25">50</text>
+                <rect id="lote-49" class="lote" data-estado="disponible" x="180" y="0" width="30" height="50" /><text x="195" y="25">49</text>
+                <rect id="lote-48" class="lote" data-estado="disponible" x="210" y="0" width="30" height="50" /><text x="225" y="25">48</text>
+                <rect id="lote-47" class="lote" data-estado="disponible" x="240" y="0" width="30" height="50" /><text x="255" y="25">47</text>
+                <rect id="lote-46" class="lote" data-estado="disponible" x="270" y="0" width="30" height="50" /><text x="285" y="25">46</text>
+                <rect id="lote-45" class="lote" data-estado="disponible" x="300" y="0" width="30" height="50" /><text x="315" y="25">45</text>
+                <rect id="lote-44" class="lote" data-estado="disponible" x="330" y="0" width="30" height="50" /><text x="345" y="25">44</text>
+
+                <rect id="lote-56" class="lote" data-estado="disponible" x="30" y="50" width="30" height="50" /><text x="45" y="75">56</text>
+                <rect id="lote-57" class="lote" data-estado="disponible" x="60" y="50" width="30" height="50" /><text x="75" y="75">57</text>
+                <rect id="lote-58" class="lote" data-estado="disponible" x="90" y="50" width="30" height="50" /><text x="105" y="75">58</text>
+                <rect id="lote-59" class="lote" data-estado="disponible" x="120" y="50" width="30" height="50" /><text x="135" y="75">59</text>
+                <rect id="lote-60" class="lote" data-estado="disponible" x="150" y="50" width="30" height="50" /><text x="165" y="75">60</text>
+                <rect id="lote-61" class="lote" data-estado="disponible" x="180" y="50" width="30" height="50" /><text x="195" y="75">61</text>
+                <rect id="lote-62" class="lote" data-estado="disponible" x="210" y="50" width="30" height="50" /><text x="225" y="75">62</text>
+                <rect id="lote-63" class="lote" data-estado="disponible" x="240" y="50" width="30" height="50" /><text x="255" y="75">63</text>
+                <rect id="lote-64" class="lote" data-estado="disponible" x="270" y="50" width="30" height="50" /><text x="285" y="75">64</text>
+                <rect id="lote-65" class="lote" data-estado="disponible" x="300" y="50" width="30" height="50" /><text x="315" y="75">65</text>
+                <rect id="lote-66" class="lote" data-estado="disponible" x="330" y="50" width="30" height="50" /><text x="345" y="75">66</text>
+            </g>
+
+            <g transform="translate(428, 192)">
+                 <rect id="lote-22" class="lote" data-estado="disponible" x="50" y="0" width="50" height="30" /><text x="75" y="15">22</text>
+                 <rect id="lote-23" class="lote" data-estado="disponible" x="50" y="30" width="50" height="30" /><text x="75" y="45">23</text>
+                 <rect id="lote-24" class="lote" data-estado="disponible" x="50" y="60" width="50" height="30" /><text x="75" y="75">24</text>
+                 <rect id="lote-25" class="lote" data-estado="disponible" x="50" y="90" width="50" height="30" /><text x="75" y="105">25</text>
+                 <rect id="lote-26" class="lote" data-estado="disponible" x="50" y="120" width="50" height="30" /><text x="75" y="135">26</text>
+                 <rect id="lote-27" class="lote" data-estado="disponible" x="50" y="150" width="50" height="30" /><text x="75" y="165">27</text>
+                 <rect id="lote-28" class="lote" data-estado="disponible" x="50" y="180" width="50" height="30" /><text x="75" y="195">28</text>
+                 <rect id="lote-29" class="lote" data-estado="disponible" x="50" y="210" width="50" height="30" /><text x="75" y="225">29</text>
+                 <rect id="lote-30" class="lote" data-estado="disponible" x="50" y="240" width="50" height="30" /><text x="75" y="255">30</text>
+                 <rect id="lote-31" class="lote" data-estado="disponible" x="50" y="270" width="50" height="30" /><text x="75" y="285">31</text>
+                 <rect id="lote-32" class="lote" data-estado="disponible" x="50" y="300" width="50" height="30" /><text x="75" y="315">32</text>
+
+                 <rect id="lote-33" class="lote" data-estado="disponible" x="0" y="300" width="50" height="30" /><text x="25" y="315">33</text>
+                 <rect id="lote-34" class="lote" data-estado="disponible" x="0" y="270" width="50" height="30" /><text x="25" y="285">34</text>
+                 <rect id="lote-35" class="lote" data-estado="disponible" x="0" y="240" width="50" height="30" /><text x="25" y="255">35</text>
+                 <rect id="lote-36" class="lote" data-estado="disponible" x="0" y="210" width="50" height="30" /><text x="25" y="225">36</text>
+                 <rect id="lote-37" class="lote" data-estado="disponible" x="0" y="180" width="50" height="30" /><text x="25" y="195">37</text>
+                 <rect id="lote-38" class="lote" data-estado="disponible" x="0" y="150" width="50" height="30" /><text x="25" y="165">38</text>
+                 <rect id="lote-39" class="lote" data-estado="disponible" x="0" y="120" width="50" height="30" /><text x="25" y="135">39</text>
+                 <rect id="lote-40" class="lote" data-estado="disponible" x="0" y="90" width="50" height="30" /><text x="25" y="105">40</text>
+                 <rect id="lote-41" class="lote" data-estado="disponible" x="0" y="60" width="50" height="30" /><text x="25" y="75">41</text>
+                 <rect id="lote-42" class="lote" data-estado="disponible" x="0" y="30" width="50" height="30" /><text x="25" y="45">42</text>
+                 <rect id="lote-43" class="lote" data-estado="disponible" x="0" y="0" width="50" height="30" /><text x="25" y="15">43</text>
+            </g>
+
+        </svg>
+
+        <div id="context-modal" class="context-modal">
+            <h3 id="modal-title">Lote #</h3>
+            <button class="modal-btn btn-vender" onclick="cambiarEstado('vendido')">Marcar Vendido</button>
+            <button class="modal-btn btn-reservar" onclick="cambiarEstado('reservado')">Marcar Reservado</button>
+            <button class="modal-btn btn-disponible" onclick="cambiarEstado('disponible')">Marcar Disponible</button>
+            <button class="modal-btn btn-cancelar" onclick="ocultarModal()">Cancelar</button>
+        </div>
+    </div>
+
+    <script>
+        const modal = document.getElementById('context-modal');
+        const modalTitle = document.getElementById('modal-title');
+        let loteActual = null;
+
+        // Detectar clic derecho en los lotes
+        document.querySelectorAll('.lote').forEach(lote => {
+            lote.addEventListener('contextmenu', function(e) {
+                e.preventDefault();
+                loteActual = this;
+                
+                const numeroLote = this.nextElementSibling.textContent;
+                modalTitle.innerText = `Gestión Lote ${numeroLote}`;
+
+                let top = e.pageY;
+                let left = e.pageX;
+                
+                modal.style.top = `${top}px`;
+                modal.style.left = `${left}px`;
+                modal.style.display = 'block';
+            });
+        });
+
+        function cambiarEstado(nuevoEstado) {
+            if (loteActual) {
+                loteActual.setAttribute('data-estado', nuevoEstado);
+                ocultarModal();
+                console.log(`Lote ${loteActual.id} cambiado a ${nuevoEstado}`);
+            }
+        }
+
+        function ocultarModal() {
+            modal.style.display = 'none';
+            loteActual = null;
+        }
+
+        window.addEventListener('click', function(e) {
+            if (!modal.contains(e.target) && e.target.classList.contains('lote') === false) {
+                ocultarModal();
+            }
+        });
+    </script>
+</body>
+</html>
